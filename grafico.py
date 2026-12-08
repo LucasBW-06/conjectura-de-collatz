@@ -1,4 +1,4 @@
-
+import mplcursors
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.widgets import CheckButtons, Button
@@ -263,9 +263,39 @@ def alternar_pontos(event):
 
 botao_ligar.on_clicked(alternar_pontos)
 
+# ==========================================
+#  9. TOOLTIP AO PASSAR O MOUSE SOBRE OS PONTOS
+# ==========================================
+
+cursor = mplcursors.cursor(
+    list(graficos.values()),
+    hover=True
+)
+
+@cursor.connect("add")
+def mostrar_coordenadas(sel):
+
+    # Recupera o índice do ponto selecionado
+    indice = round(sel.index)
+
+    # Recupera as coordenadas originais
+    linha = sel.artist
+
+    x = linha.get_xdata()[indice]
+    y = linha.get_ydata()[indice]
+
+    # Nome da série
+    nome = linha.get_label()
+
+    # Exibe as informações
+    sel.annotation.set_text(
+        f"Série: {nome}\n"
+        f"X: {x:,.0f}\n"
+        f"Y: {y:,.0f}"
+    )
 
 # ==========================================
-# 9s. EXIBIÇÃO
+# 10. EXIBIÇÃO
 # ==========================================
 
 ax.legend(loc="upper left")
